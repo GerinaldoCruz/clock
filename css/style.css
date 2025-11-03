@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&display=swap');
+
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+body {
+   font-family: "BBH Sans Bartle", sans-serif;
+   background-color: #1a1a1a;
+}
+
+.clock-container {
+   height: 100dvh;
+   margin: 0 auto;
+   text-align: center;
+   color: #f7f7f7;
+
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   gap: 8px;
+}
+
+.clock-container span {
+   padding: 24px;
+   background-color: rgb(56, 137, 241);
+   border-radius: 16px;
+   font-size: 32px;
+}
