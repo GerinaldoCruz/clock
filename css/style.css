@@ -1,31 +1,43 @@
-@import url('https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&display=swap');
-
 * {
    margin: 0;
    padding: 0;
    box-sizing: border-box;
 }
 
-body {
-   font-family: "BBH Sans Bartle", sans-serif;
-   background-color: #1a1a1a;
+html {
+   font-size: 62.5%;
 }
 
 .clock-container {
-   height: 100dvh;
-   margin: 0 auto;
-   text-align: center;
+   font-family: sans-serif;
+   background-color: #1a1a1a;
    color: #f7f7f7;
+   height: 100dvh;
+   font-size: 4em;
+   text-align: center;
 
    display: flex;
    justify-content: center;
    align-items: center;
-   gap: 8px;
+   flex-direction: column;
 }
 
-.clock-container span {
-   padding: 24px;
+.clock {
+   margin-bottom: 4rem;
+}
+
+.clock span {
    background-color: rgb(56, 137, 241);
-   border-radius: 16px;
-   font-size: 32px;
+   display: inline-block;
+   padding: 2.4rem;
+   border-radius: 1.6rem;
+}
+
+.week-day, .date {
+   opacity: .5;
+}
+
+.date {
+   font-size: 2rem;
+   border-bottom: 1px solid #f7f7f771;
 }

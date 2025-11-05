@@ -1,18 +1,70 @@
-const clockContainer = document.querySelector('.clock-container')
+const clockContainer = document.querySelector('.clock')
+const weekDay = document.querySelector('.week-day')
+const currentDate = document.querySelector('.date')
 
-const updateClock = () => {
-   const present = new Date()
-   const hours = present.getHours()
-   const minutes = present.getMinutes()
-   const seconds = present.getSeconds()
+const weekDayNames = [
+   'Domingo',
+   'Segunda-feira',
+   'Terça-feria',
+   'Quarta-feira',
+   'Quinta-feira',
+   'Sexta-feira',
+   'Sábado'
+]
 
-   const clockHTML = `
-      <span>${ String(hours).length === 1 ? `0${hours}` : hours }</span> :
-      <span>${ String(minutes).length === 1 ? `0${minutes}` : minutes }</span> :
-      <span>${ String(seconds).length === 1 ? `0${seconds}` : seconds }</span>
-   `
-   clockContainer.innerHTML = clockHTML
-   
+const monthNames = [
+   'Janeiro',
+   'Fevereiro',
+   'Março',
+   'Abril',
+   'Maio',
+   'Junho',
+   'Julho',
+   'Agosto',
+   'Setembro',
+   'Outubro',
+   'Novembro',
+   'Dezembro',
+]
+
+const formatDateUnit = unit => String(unit).length === 1 ? `0${unit}` : unit
+
+const createSeparatedHTML = (values, separator) => {
+   const htmlUnits = values.map(value =>
+      `<span>${formatDateUnit(value)}</span>`
+   )
+
+   return htmlUnits.join(` ${separator} `);
 }
 
-setInterval(updateClock, 1000)
+const getClockHTML = (hours, minutes, seconds) => 
+   createSeparatedHTML([hours, minutes, seconds], ':')
+
+const getDateHTML = (day, month, year) => 
+   createSeparatedHTML([day, month, year], 'de')
+
+const updateClock = date => {
+   const hours = date.getHours()
+   const minutes = date.getMinutes()
+   const seconds = date.getSeconds()
+
+   clockContainer.innerHTML = getClockHTML(hours, minutes, seconds)
+}
+
+const updateDate = date => {
+   const day = date.getDate()
+   const month = monthNames[date.getMonth()]
+   const year = date.getFullYear()
+
+   currentDate.innerHTML = getDateHTML(day, month, year)
+}
+
+const updateDisplay = () => {
+   const present = new Date();
+
+   updateClock(present);
+   weekDay.innerHTML = `<span>${weekDayNames[present.getDay()]}</span>`
+   updateDate(present);
+}
+
+setInterval(updateDisplay, 1000)
